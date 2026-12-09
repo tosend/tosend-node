@@ -26,7 +26,7 @@ To send email you need an API key from the [dashboard](https://dash.tosend.com) 
 - An Admin API client (`ToSendAdmin`) for agencies and platforms: create a workspace for each client, add domains and read their DNS records, create sending keys, manage webhooks and suppressions, and read email logs
 - `ToSendError` with the API's message and field errors, and `isValidationError`, `isAuthenticationError` and `isRateLimitError` checks
 - No runtime dependencies. TypeScript types are included, with ESM and CommonJS builds
-- Node.js 18 or higher
+- Node.js 22 or higher
 
 ## Installation
 
@@ -311,7 +311,7 @@ Full details are in the [API reference](https://tosend.com/docs/api/introduction
 
 ## Requirements
 
-- Node.js 18 or higher
+- Node.js 22 or higher
 
 ## License
 

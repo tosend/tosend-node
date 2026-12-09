@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** the minimum Node.js version is now 22 (was 18). The SDK is tested on Node.js 22 and 24.
+
 ## [1.2.0] - 2026-10-15
 
 ### Added

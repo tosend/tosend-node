@@ -43,7 +43,7 @@
     "url": "https://github.com/tosend/tosend-node/issues"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
