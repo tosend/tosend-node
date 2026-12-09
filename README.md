@@ -1,6 +1,32 @@
-# ToSend Node.js SDK
+# toSend Node.js SDK
 
-Official Node.js SDK for the [ToSend](https://tosend.com) email API.
+Official Node.js SDK for [toSend](https://tosend.com), a transactional email service for apps, websites and agencies.
+
+## What is toSend?
+
+toSend is a transactional email service, in the same category as Postmark, Mailgun, SendGrid and Resend. It delivers the email your app sends, such as password resets, receipts and notifications. It also sends marketing email, such as newsletters, to people who opted in. You can send through the REST API, an SMTP relay, or the free FluentSMTP plugin on WordPress. toSend is built by WPManageNinja, the team behind FluentSMTP, FluentCRM and Fluent Forms.
+
+- One plan with every feature included: verified domains, 14-day searchable logs, automatic suppressions and signed webhooks
+- A workspace for each project or client, with its own domains, API keys and sending reputation (the API calls a workspace a team)
+- Official SDKs for [Node.js](https://github.com/tosend/tosend-node), [Python](https://github.com/tosend/tosend-python), [Go](https://github.com/tosend/tosend-go), [PHP](https://github.com/tosend/tosend-php) and [Laravel](https://github.com/tosend/tosend-laravel)
+- A hosted [MCP server](https://tosend.com/docs/guide/mcp/) to manage your account from Claude, ChatGPT or any MCP client
+- Data [stored in the EU](https://tosend.com/eu/)
+
+To send email you need an API key from the [dashboard](https://dash.tosend.com) and a verified sending domain.
+
+[Website](https://tosend.com) · [Docs](https://tosend.com/docs/) · [API reference](https://tosend.com/docs/api/introduction/) · [Pricing](https://tosend.com/pricing/)
+
+## Features
+
+- Send one email, or up to 100 in one batch request
+- To, CC and BCC with up to 50 recipients per email, plus reply-to and custom headers
+- File attachments and inline images, up to 10 MB per email
+- A plain-text version is generated for you when you send only HTML
+- Account info: status, credit balance, send rate and the verification status of each domain
+- An Admin API client (`ToSendAdmin`) for agencies and platforms: create a workspace for each client, add domains and read their DNS records, create sending keys, manage webhooks and suppressions, and read email logs
+- `ToSendError` with the API's message and field errors, and `isValidationError`, `isAuthenticationError` and `isRateLimitError` checks
+- No runtime dependencies. TypeScript types are included, with ESM and CommonJS builds
+- Node.js 18 or higher
 
 ## Installation
 
@@ -238,6 +264,50 @@ import {
   Attachment,
 } from 'tosend';
 ```
+
+## MCP server
+
+toSend has a hosted [MCP](https://modelcontextprotocol.io) server, so an AI assistant or coding agent can work with a toSend account directly. It can add a domain and list the DNS records that are missing, create a sending key, look up whether an email was delivered, and list bounces and suppressions. There is nothing to install.
+
+| Setting | Value |
+|---|---|
+| Server URL | `https://mcp.tosend.com/mcp` |
+| Transport | Streamable HTTP |
+| Authentication | OAuth. You approve the connection in the toSend dashboard and choose the workspace and permissions |
+
+Claude Code:
+
+```bash
+claude mcp add --transport http tosend https://mcp.tosend.com/mcp
+```
+
+Cursor (`~/.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "tosend": { "url": "https://mcp.tosend.com/mcp" }
+  }
+}
+```
+
+Claude, ChatGPT and VS Code are covered in the [MCP guide](https://tosend.com/docs/guide/mcp/).
+
+## API limits and behaviour
+
+| | |
+|---|---|
+| Base URL | `https://api.tosend.com` |
+| Sending key | Starts with `tsend_`. Create it in the [dashboard](https://dash.tosend.com/app/api-keys). It can be restricted to one sending domain |
+| Admin key | Starts with `tsend_admin_`. Used only by the Admin API client |
+| From address | Must use a domain you have verified in toSend |
+| Recipients | Up to 50 per email across `to`, `cc` and `bcc` |
+| Attachments | Up to 10 MB per email in total |
+| Batch | Up to 100 emails per request |
+| Rate limit | The API returns `429` with a `Retry-After` header. Wait that long, then send the same request again |
+| SMTP | `smtp.tosend.com` on port 465 (SSL/TLS) or 587 (STARTTLS), if you prefer SMTP to the API |
+
+Full details are in the [API reference](https://tosend.com/docs/api/introduction/).
 
 ## Requirements
 

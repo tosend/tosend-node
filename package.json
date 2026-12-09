@@ -1,7 +1,7 @@
 {
   "name": "tosend",
   "version": "1.2.0",
-  "description": "Official Node.js SDK for the ToSend email API",
+  "description": "Official Node.js SDK for toSend, a transactional email service with a REST API and SMTP relay",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
