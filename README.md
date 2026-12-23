@@ -291,7 +291,7 @@ Cursor (`~/.cursor/mcp.json`):
 }
 ```
 
-Claude, ChatGPT and VS Code are covered in the [MCP guide](https://tosend.com/docs/guide/mcp/).
+Claude, ChatGPT and VS Code are covered in the [MCP guide](https://tosend.com/docs/guide/mcp/). The server is listed in the official [MCP Registry](https://registry.modelcontextprotocol.io) as `com.tosend/tosend`, and the [tosend-mcp repository](https://github.com/tosend/tosend-mcp) has the full tool list.
 
 ## API limits and behaviour
 
